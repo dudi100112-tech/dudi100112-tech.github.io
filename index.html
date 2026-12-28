@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="ver" content="2026-12-28-6">
+<meta name="ver" content="2026-12-28-7">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>איתך תמיד</title>
 <meta name="claude:search" content="איתך תמיד, השעון ששומר עליך. שעון ליד המיטה עם כפתור מצוקה גדול. לחיצה על הכפתור מחייגת בשלושה שלבים: מטפל, אדם קרוב ואמבולנס. כל אחד מכניס את המספרים שלו ובוחר צבע רקע. שעון עגול כשהטלפון עומד וספרות גדולות כשהוא שוכב. אפליקציית חירום לקשישים, לחצן מצוקה.">
@@ -364,6 +364,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <button class="big green" id="alSave">הפעל מעורר</button>
   <button class="big red" id="alOff">בטל מעורר</button>
   <button class="big" id="lullBtn">מנגינה לשינה</button>
+  <button class="big" id="bLight2">אור המסך</button>
   <p class="note">למעורר ולמוזיקה יש עוצמה נפרדת. כדי שהמעורר יעיר, משאירים את הווליום של הטלפון גבוה, ומנמיכים כאן רק את המוזיקה.</p>
   <p class="note">שמונה מנגינות לשינה מתנגנות אחת אחרי השנייה, על רקע של מים זורמים: צלילי ספא, חליל רך ליד נחל, גלי ים, נבל רך וקונצרט שקט. הן נכבות לבד אחרי 20 דקות. אפשר להפעיל אותן גם בלי מעורר, בכפתור "מוזיקה" במסך הראשי.</p>
   <p class="note">בגרסה הזאת המעורר מצלצל כשהשעון פתוח על המסך, למשל בלילה על המטען. צלצול גם כשהאפליקציה סגורה יהיה בגרסה של גוגל פליי.</p>
@@ -435,7 +436,7 @@ function langInit(){if(!st.lang){var b=String(navigator.language||'he').slice(0,
 function paint(){var v=st.v,d=v>6,r=document.documentElement.style;
  r.setProperty('--bg',v<=6?'#ffffff':v>=94?'#000000':'hsl('+Math.round((v-6)/88*330)+' 55% 26%)');r.setProperty('--ink',d?'#F6F1E4':'#14182b');r.setProperty('--dim',d?'#B9BDD0':'#4a4f66');
  r.setProperty('--line',d?'rgba(246,241,228,.28)':'rgba(20,24,43,.35)');r.setProperty('--sz',st.big?1:.7);r.setProperty('--cf',d?'#FFFFFF':'#14182b');
- $('dim').style.opacity=[0,.35,.6,.8][st.dim||0];$('bAlarm').classList.toggle('on',!!st.al.on);$('bLight').textContent='אור המסך: '+['מלא','קצת חלש','חלש','חלש מאוד'][st.dim||0]}
+ $('dim').style.opacity=[0,.35,.6,.8][st.dim||0];$('bAlarm').classList.toggle('on',!!st.al.on);$('bLight').textContent=$('bLight2').textContent='אור המסך: '+['מלא','קצת חלש','חלש','חלש מאוד'][st.dim||0]}
 paint();
 
 /* שעון */
@@ -456,7 +457,7 @@ var WL=null;function awake(){try{if(navigator.wakeLock&&!WL)navigator.wakeLock.r
 addEventListener('pointerdown',awake);document.addEventListener('visibilitychange',function(){if(!document.hidden)awake()});
 $('clock').onclick=function(){document.body.classList.toggle('swap');fitSoon()};
 $('bgv').value=st.v;$('bgv').oninput=function(){st.v=+this.value;paint();save()};
-$('bLight').onclick=function(){st.dim=((st.dim||0)+1)%4;paint();save()};
+$('bLight').onclick=$('bLight2').onclick=function(){st.dim=((st.dim||0)+1)%4;paint();save()};
 /* פנס: מסך לבן מקדימה, וגם הפלאש של המצלמה מאחור כשהטלפון מרשה */
 var TS=null,TV=null;
 function torchOff(){$('torch').hidden=true;if(TS){try{TS.getTracks().forEach(function(t){t.stop()})}catch(e){}TS=null}if(TV){try{TV.srcObject=null}catch(e){}TV=null}}
