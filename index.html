@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="ver" content="2026-12-28-1">
+<meta name="ver" content="2026-12-28-2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>איתך תמיד</title>
 <meta name="claude:search" content="איתך תמיד, השעון ששומר עליך. שעון ליד המיטה עם כפתור מצוקה גדול. לחיצה על הכפתור מחייגת בשלושה שלבים: מטפל, אדם קרוב ואמבולנס. כל אחד מכניס את המספרים שלו ובוחר צבע רקע. שעון עגול כשהטלפון עומד וספרות גדולות כשהוא שוכב. אפליקציית חירום לקשישים, לחצן מצוקה.">
@@ -257,11 +257,14 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 
 
 <style>
-.dnav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:440px;font-weight:900;font-size:26px;direction:ltr}
+.dnav{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;width:100%;max-width:440px;font-weight:900;font-size:26px;direction:ltr}
+.dnav span{min-width:0;white-space:nowrap;text-align:center}
 .dnav button{width:64px;height:56px;border-radius:14px;background:none;border:2px solid var(--line);font-size:30px;font-weight:900}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;max-width:440px}
-.cal button{min-width:0;padding:0;overflow:hidden}
+.cal button{min-width:0;padding:0}
+.sheet{font-size:calc(20px*var(--tk,1))}
+.sheet .sl{font-size:calc(16px*var(--tk,1))}
 .cal b{color:var(--dim);font-size:16px}
 .cal button{aspect-ratio:1;border-radius:50%;background:none;font-weight:700;font-size:20px;border:3px solid transparent;position:relative}
 .cal button.td{border-color:var(--gold);color:var(--gold);background:rgba(214,40,57,.35)}
@@ -470,7 +473,7 @@ try{navigator.getBattery&&navigator.getBattery().then(function(b){function u(){v
 
 /* מסכים */
 var sheets=['sFlow','sNums','sPin','sAdmin','sOff','sSet','sAlarm','sMusic','sRing','sPay','sShare','sLoc','sLang','sDiary'];
-function show(id){sheets.forEach(function(x){$(x).hidden=x!==id});try{sessionStorage.setItem('mzS',JSON.stringify({s:id||'',t:Date.now()}))}catch(e){}}
+function show(id){sheets.forEach(function(x){$(x).hidden=x!==id});tsSheet();try{sessionStorage.setItem('mzS',JSON.stringify({s:id||'',t:Date.now()}))}catch(e){}}
 function home(){stopT();show(st.off?'sOff':null)}
 document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=home});
 
@@ -678,8 +681,8 @@ function dDraw(){var y=dView.getFullYear(),m=dView.getMonth(),h='',i,t=new Date(
  dLamp()}
 $('dCal').onclick=function(ev){var b=ev.target.closest('[data-day]');if(!b)return;dSel=new Date(dView.getFullYear(),dView.getMonth(),+b.dataset.day);$('dMsg').textContent='';dDraw()};
 $('dList').onclick=function(ev){var b=ev.target.closest('[data-del]');if(!b)return;DG=DG.filter(function(e){return String(e.id)!==b.dataset.del});dSaveAll();$('dMsg').textContent='נמחק מהיומן';dDraw()};
-$('dPrevM').onclick=function(){dView=new Date(dView.getFullYear(),dView.getMonth()-1,1);dDraw()};
-$('dNextM').onclick=function(){dView=new Date(dView.getFullYear(),dView.getMonth()+1,1);dDraw()};
+$('dPrevM').onclick=function(){dView=new Date(dView.getFullYear(),dView.getMonth()-1,1);dDraw();tsSheet()};
+$('dNextM').onclick=function(){dView=new Date(dView.getFullYear(),dView.getMonth()+1,1);dDraw();tsSheet()};
 function dPick(f){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{dImg=c.toDataURL('image/jpeg',.72)}catch(e){dImg=''}$('dPrev').src=dImg;$('dPrev').hidden=!dImg};im.src=r.result};r.readAsDataURL(f)}
 $('dCam').onclick=function(){$('dF1').value='';$('dF1').click()};$('dGal').onclick=function(){$('dF2').value='';$('dF2').click()};
 $('dF1').onchange=$('dF2').onchange=function(){dPick(this.files&&this.files[0])};
@@ -691,6 +694,24 @@ $('bDiary').onclick=function(){dSel=new Date();dView=new Date(dSel.getFullYear()
 dLamp();setInterval(dLamp,600000);
 /* אם הדף נטען מחדש בגלל עדכון, חוזרים למסך שהיה פתוח */
 try{var rs=JSON.parse(sessionStorage.getItem('mzS')||'null');if(rs&&rs.s&&!st.off&&Date.now()-rs.t<600000){if(rs.s==='sSet')$('bSet').onclick();else if(rs.s==='sNums')$('setNums').onclick();else if(rs.s==='sAlarm')$('bAlarm').onclick();else if(rs.s==='sPay')show('sPay');else if(rs.s==='sShare')$('bShare').onclick();else if(rs.s==='sDiary')$('bDiary').onclick()}}catch(e){}
+/* גודל אותיות: כשהטלפון מגדיל אותיות, הדפים יוצאים מהמסך. מודדים כמה הוא מגדיל, ומקטינים בחזרה כדי שהכול ייכנס */
+var tsK=1,tsDone=false;
+function tsProbe(k){try{var w=document.createElement('div');w.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;z-index:-1;width:100%';
+ var T='0123456789',mk=function(tag){var b=document.createElement(tag);b.textContent=T;b.style.cssText='font:700 '+(40*k).toFixed(2)+'px Arial,sans-serif;letter-spacing:0;padding:0;margin:0;border:0;white-space:nowrap;display:inline-block;width:auto;height:auto;min-width:0';w.appendChild(b);return b};
+ var a=mk('button'),b=mk('p');document.body.appendChild(w);var r=Math.max(a.getBoundingClientRect().width,b.getBoundingClientRect().width);document.body.removeChild(w);
+ var c=document.createElement('canvas').getContext('2d');c.font='700 40px Arial,sans-serif';var m=c.measureText(T).width;return m>0&&r>0?r/m:1}catch(e){return 1}}
+function tsOne(st){var v=st.fontSize;if(!v||/--fk|--tk/.test(v)||/^[\d.]+(em|%)$/.test(v))return;st.setProperty('font-size','calc(('+v+')*var(--tk,1))',st.getPropertyPriority('font-size'))}
+function tsInline(){try{[].forEach.call(document.querySelectorAll('.sheet [style*="font-size"]'),function(e){tsOne(e.style)})}catch(e){}}
+function tsWrap(){tsInline();if(tsDone)return;tsDone=true;function go(rules){for(var i=0;i<rules.length;i++){var r=rules[i];if(r.cssRules&&r.cssRules.length)go(r.cssRules);if(!r.style||r.selectorText==='body')continue;tsOne(r.style)}}
+ for(var i=0;i<document.styleSheets.length;i++){try{go(document.styleSheets[i].cssRules)}catch(e){}}}
+function tsFit(){try{var r=document.documentElement.style,s=window.__ts||tsProbe(1);if(s<1.08){tsK=1;r.removeProperty('--tk');tsSheet();return}
+ tsWrap();var k=1/s,s2=window.__ts?1:tsProbe(k);if(s2>0&&Math.abs(s2-1)>.05)k=k/s2;tsK=Math.max(.2,Math.min(1,k));r.setProperty('--tk',tsK.toFixed(3));tsSheet()}catch(e){}}
+/* ביטחון נוסף: אם בדף הפתוח משהו עדיין יוצא מהמסך, מקטינים עוד קצת */
+function tsSheet(){try{var sh=null,r=document.documentElement.style;sheets.forEach(function(x){if(!$(x).hidden)sh=$(x)});if(tsK<1)r.setProperty('--tk',tsK.toFixed(3));else r.removeProperty('--tk');if(!sh)return;
+ function over(){var W=document.documentElement.clientWidth||innerWidth,e=sh.querySelectorAll('h2,.dnav,.dnav button,.dnav span,.dday,.cal button,.cal b,.big'),i,b;
+  for(i=0;i<e.length;i++){b=e[i].getBoundingClientRect();if(!b.width)continue;if(b.left<-1||b.right>W+1)return true;if(e[i].parentNode.className==='cal'&&e[i].scrollWidth>e[i].clientWidth+1)return true}return false}
+ var k=tsK;for(var i=0;i<12&&over();i++){k*=.92;if(k<tsK*.45)break;tsWrap();r.setProperty('--tk',k.toFixed(3))}}catch(e){}}
+tsFit();setTimeout(tsFit,600);addEventListener('resize',function(){setTimeout(tsFit,80)});document.addEventListener('visibilitychange',function(){if(!document.hidden)tsFit()});
 /* עדכון: השעון בודק לבד אם עלתה גרסה חדשה לאותה כתובת, ונטען מחדש כשהמסך הראשי פתוח */
 var VER=(document.querySelector('meta[name=ver]')||{}).content||'';
 /* נורית עדכון: אם הגרסה שונה ממה שהיה בטלפון, כפתור ההגדרות נדלק בירוק עד שלוחצים עליו */
