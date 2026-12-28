@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="ver" content="2026-12-28-2">
+<meta name="ver" content="2026-12-28-4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>איתך תמיד</title>
 <meta name="claude:search" content="איתך תמיד, השעון ששומר עליך. שעון ליד המיטה עם כפתור מצוקה גדול. לחיצה על הכפתור מחייגת בשלושה שלבים: מטפל, אדם קרוב ואמבולנס. כל אחד מכניס את המספרים שלו ובוחר צבע רקע. שעון עגול כשהטלפון עומד וספרות גדולות כשהוא שוכב. אפליקציית חירום לקשישים, לחצן מצוקה.">
@@ -257,9 +257,10 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 
 
 <style>
-.dnav{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;width:100%;max-width:440px;font-weight:900;font-size:26px;direction:ltr}
-.dnav span{min-width:0;white-space:nowrap;text-align:center}
-.dnav button{width:64px;height:56px;border-radius:14px;background:none;border:2px solid var(--line);font-size:30px;font-weight:900}
+.dnav{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto;gap:8px 10px;align-items:center;width:100%;max-width:440px;font-weight:900;font-size:26px;direction:ltr}
+.dnav span{min-width:0;white-space:nowrap;text-align:center;grid-column:2;grid-row:1/3;font-size:34px}
+.dnav #dNextM{grid-column:1;grid-row:1}.dnav #dPrevM{grid-column:1;grid-row:2}
+.dnav button{width:72px;height:56px;line-height:1;padding:0;border-radius:14px;background:none;border:2px solid var(--line);font-size:30px;font-weight:900}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;max-width:440px}
 .cal button{min-width:0;padding:0}
@@ -287,7 +288,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <section class="sheet" id="sDiary" hidden>
   <h2>היומן שלי</h2>
   <div class="dlist" id="dSoon"></div>
-  <div class="dnav"><button id="dPrevM" aria-label="חודש קודם">&#8249;</button><span id="dMon"></span><button id="dNextM" aria-label="חודש הבא">&#8250;</button></div>
+  <div class="dnav"><button id="dNextM" aria-label="חודש הבא">&#9650;</button><span id="dMon"></span><button id="dPrevM" aria-label="חודש קודם">&#9660;</button></div>
   <div class="cal" id="dCal"></div>
   <div class="dday" id="dDay"></div>
   <div class="dlist" id="dList"></div>
@@ -704,7 +705,9 @@ function tsOne(st){var v=st.fontSize;if(!v||/--fk|--tk/.test(v)||/^[\d.]+(em|%)$
 function tsInline(){try{[].forEach.call(document.querySelectorAll('.sheet [style*="font-size"]'),function(e){tsOne(e.style)})}catch(e){}}
 function tsWrap(){tsInline();if(tsDone)return;tsDone=true;function go(rules){for(var i=0;i<rules.length;i++){var r=rules[i];if(r.cssRules&&r.cssRules.length)go(r.cssRules);if(!r.style||r.selectorText==='body')continue;tsOne(r.style)}}
  for(var i=0;i<document.styleSheets.length;i++){try{go(document.styleSheets[i].cssRules)}catch(e){}}}
-function tsFit(){try{var r=document.documentElement.style,s=window.__ts||tsProbe(1);if(s<1.08){tsK=1;r.removeProperty('--tk');tsSheet();return}
+/* מסך צר: כשהטלפון מגדיל את כל הדף, המסך נהיה צר מאוד. מקטינים את הדפים הפנימיים כך שייראו כמו בטלפון רגיל */
+function szFit(){try{var w=document.documentElement.clientWidth||innerWidth,z=w>0&&w<340?w/360:1;sheets.concat(['torch']).forEach(function(x){var e=$(x);if(e&&x!=='torch')e.style.zoom=z<1?z.toFixed(3):''})}catch(e){}}
+function tsFit(){szFit();try{var r=document.documentElement.style,s=window.__ts||tsProbe(1);if(s<1.08){tsK=1;r.removeProperty('--tk');tsSheet();return}
  tsWrap();var k=1/s,s2=window.__ts?1:tsProbe(k);if(s2>0&&Math.abs(s2-1)>.05)k=k/s2;tsK=Math.max(.2,Math.min(1,k));r.setProperty('--tk',tsK.toFixed(3));tsSheet()}catch(e){}}
 /* ביטחון נוסף: אם בדף הפתוח משהו עדיין יוצא מהמסך, מקטינים עוד קצת */
 function tsSheet(){try{var sh=null,r=document.documentElement.style;sheets.forEach(function(x){if(!$(x).hidden)sh=$(x)});if(tsK<1)r.setProperty('--tk',tsK.toFixed(3));else r.removeProperty('--tk');if(!sh)return;
