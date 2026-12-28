@@ -43,9 +43,9 @@ button{cursor:pointer;border:0}
 #bDiary{color:#3DDBC0;border-color:#3DDBC0}#bDiary.on{color:#fff;background:var(--green);border-color:var(--green)}
 .a-flash,.a-alarm,.a-share,.a-diary,.a-star,.a-light,.a-gear,.a-loc,.a-lang{width:calc(72*var(--u,1px));display:grid;justify-items:center}.a-loc{grid-area:loc}.a-lang{grid-area:lang;justify-self:start}
 #bLang{color:#B8F06B;border-color:#B8F06B}
-body.newv #bSet{color:#fff!important;background:var(--green);border-color:var(--green)!important;animation:nv 1.1s ease-in-out infinite alternate}
+body.newv #bSet{color:#fff!important;background:var(--green);border-color:var(--green)!important;animation:nv 1s steps(1,end) infinite!important}
 body.newv .a-gear .cap{color:#5BE39E;font-weight:700}
-@keyframes nv{from{box-shadow:0 0 0 0 rgba(47,163,107,.95)}to{box-shadow:0 0 0 11px rgba(47,163,107,0)}}
+@keyframes nv{0%{background:#2FA36B;border-color:#fff;color:#fff}50%{background:#FFCD40;border-color:#fff;color:#14182b}}
 #bLoc{color:#FF7EB6;border-color:#FF7EB6}
 .clock{background:none;display:block;padding:0;border:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .clock:focus,.clock:focus-visible,.chg:focus,.chg:focus-visible{outline:none}
