@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="ver" content="2026-12-27-12">
+<meta name="ver" content="2026-12-28-1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>איתך תמיד</title>
 <meta name="claude:search" content="איתך תמיד, השעון ששומר עליך. שעון ליד המיטה עם כפתור מצוקה גדול. לחיצה על הכפתור מחייגת בשלושה שלבים: מטפל, אדם קרוב ואמבולנס. כל אחד מכניס את המספרים שלו ובוחר צבע רקע. שעון עגול כשהטלפון עומד וספרות גדולות כשהוא שוכב. אפליקציית חירום לקשישים, לחצן מצוקה.">
@@ -259,7 +259,9 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 <style>
 .dnav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:440px;font-weight:900;font-size:26px;direction:ltr}
 .dnav button{width:64px;height:56px;border-radius:14px;background:none;border:2px solid var(--line);font-size:30px;font-weight:900}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;max-width:440px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;max-width:440px}
+.cal button{min-width:0;padding:0;overflow:hidden}
 .cal b{color:var(--dim);font-size:16px}
 .cal button{aspect-ratio:1;border-radius:50%;background:none;font-weight:700;font-size:20px;border:3px solid transparent;position:relative}
 .cal button.td{border-color:var(--gold);color:var(--gold);background:rgba(214,40,57,.35)}
