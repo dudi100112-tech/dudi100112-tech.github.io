@@ -67,7 +67,11 @@ details.fold summary{font-size:22px;font-weight:bold;cursor:pointer;min-height:4
 .grid th.part{font-size:14px;width:15%}
 .grid .shape{display:inline-block;width:auto;font-size:24px;line-height:1.2;margin:0 1px}
 .grid td.tap{cursor:pointer}
-.grid .shape.slot{display:block;font-size:21px;line-height:23px;margin:0}
+.grid .srow{display:inline-block}
+.grid .srow.slot{display:block;line-height:23px}
+.grid .srow.slot .shape{font-size:21px;line-height:23px;margin:0}
+.grid .nm{display:none}
+@media (min-width:760px){.grid .nm{display:inline;font-size:13px;margin-inline-start:4px}}
 
 .grid td.arm{background:var(--bg)}
 .pcol{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -91,6 +95,9 @@ details.fold summary{font-size:22px;font-weight:bold;cursor:pointer;min-height:4
   section{border:0;padding:0;margin:0}
   .logo{width:48px;height:48px;margin:0}
   .grid td{height:26mm}.grid tr.noon td{height:12mm}
+  .grid .shape,.grid .srow.slot .shape{font-size:13px!important;line-height:1.3}
+  .grid .nm{display:inline!important;font-size:11px;margin-inline-start:3px}
+  .grid .srow.slot{line-height:1.3;white-space:nowrap;overflow:hidden}
   .grid th.part input{border:0}
   .offs{display:flex;flex-wrap:wrap;gap:4mm 10mm;margin-top:4mm}.offs li{border:0;padding:0}
   .foot{position:fixed;left:0;bottom:0;margin:0;color:#000}
@@ -246,7 +253,7 @@ function drawGrid(sec,open,get,tap,hours,canEdit,clearDay){
       else{
         const c=get(d,s);td.className='tap'+(c.mine?' mine':'')+(c.arm?' arm':c.no?' no':'')+(c.dbl?' dbl':'');td.tabIndex=0;td.setAttribute('role','button');
         td.setAttribute('aria-label','יום '+DAYS[d]+' '+PARTS[s]);
-        (c.slots||c.on).forEach(w=>{const x=shp(w.shape);x.title=wname(w);if(c.slots){x.classList.add('slot');if(!c.on.includes(w))x.style.visibility='hidden'}td.append(x)});
+        (c.slots||c.on).forEach(w=>{const x=shp(w.shape),rw=el('span','srow');x.title=wname(w);rw.append(x,el('span','nm',wname(w)));if(c.slots){rw.classList.add('slot');if(!c.on.includes(w))rw.style.visibility='hidden'}td.append(rw)});
         if(c.miss>0)td.append(el('span','miss','חסר '+c.miss));
         td.onclick=()=>tap(d,s);td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(d,s)}};
       }
