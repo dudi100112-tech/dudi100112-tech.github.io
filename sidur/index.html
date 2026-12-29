@@ -110,6 +110,7 @@ details.fold summary{font-size:22px;font-weight:bold;cursor:pointer;min-height:4
 <img class="logo" src="logo-192.png" alt="" width="64" height="64">
 <h1>סידור עבודה שבועי</h1>
 <p class="sub" id="sub">שתי משמרות · שלושה בכל משמרת</p>
+<div id="inst"></div>
 <div id="app"></div>
 <p class="foot">מיוצר ומוגן על ידי דודי לידור<br><span dir="ltr">Dudi100112@gmail.com</span></p>
 </main>
@@ -433,7 +434,18 @@ function drawWorker(app){
 }
 function sendHref(){return wa(st.mphone,'עדכון לסידור העבודה מ'+(st.me.name.trim()||'עובד '+SHAPES[st.me.shape%SHAPES.length])+'. לוחצים כאן: '+updateLink())}
 
+let deferred=null;
+function drawInst(){
+  const box=$('inst');if(!box)return;box.textContent='';
+  if(!location.hostname.endsWith('github.io'))return;
+  const mine=matchMedia('(display-mode: standalone)').matches&&document.referrer.indexOf('/sidur/')<0&&!deferred;
+  if(deferred){const b=el('button','big green','להתקין את האפליקציה במסך הבית');b.onclick=()=>{try{deferred.prompt();deferred.userChoice.then(()=>{deferred=null;drawInst()})}catch(e){}};box.append(b)}
+  else if(mine&&!localStorage.getItem('sidur-own')){const a=el('a','big green','לפתוח בכרום, כדי להתקין עם הלוגו');a.href='intent://dudi100112-tech.github.io/sidur/#Intent;scheme=https;package=com.android.chrome;end';box.append(a)}
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;drawInst()});
+addEventListener('appinstalled',()=>{deferred=null;try{localStorage.setItem('sidur-own','1')}catch(e){}drawInst()});
 function draw(){
+  drawInst();
   const app=$('app');app.textContent='';
   if(ui.off){const s=el('section');s.append(el('h2','','האפליקציה כבויה כרגע'),el('p','msg','דודי לידור כיבה אותה. כשהוא ידליק, היא תחזור לעבוד.'));app.append(s);return}
   if(!st)drawStart(app);else if(st.role==='m')drawManager(app);else drawWorker(app);
