@@ -314,6 +314,13 @@ function drawManager(app){
   sec.append(ul2);
   if(ui.msg)sec.append(el('p','msg',ui.msg));
   app.append(sec);
+  if(!Array.isArray(st.len)||st.len.length!==3)st.len=[8,8,4];
+  const hrs=fold('שעות','hrs'),hl=el('ul','offs');let allH=0;
+  const fh=x=>String(Math.round(x*2)/2);
+  st.workers.forEach(w=>{let n=0,h=0;(st.can[w.id]||[]).forEach(c=>{if(shiftOpen(st.open,c[0],c[1])){n++;h+=st.len[c[1]]||0}});allH+=h;
+    const li=el('li');li.append(shp(w.shape),el('span','t',wname(w)+' – '+n+' משמרות'),el('b','',fh(h)+' שעות'));hl.append(li)});
+  const tl=el('li');tl.append(el('span','t','סך הכל בשבוע'),el('b','',fh(allH)+' שעות'));hl.append(tl);
+  hrs.append(hl,el('p','note','כמה שעות יש בכל משמרת קובעים בהגדרות.'));app.append(hrs);
   const help=fold('הסבר','help'),set=fold('הגדרות','set');
   const nl=el('ul','offs');
   ['בוחרים צורה למעלה, ואז נוגעים במשבצת שבה היא עובדת. נגיעה נוספת מוחקת.',
@@ -324,6 +331,7 @@ function drawManager(app){
    'למחוק יום שלם: נוגעים באות של היום למעלה, ואז נוגעים שוב ב"למחוק?".',
    '"לסגור את השבוע": נועל את הדף, ואי אפשר לשנות בו עד שלוחצים "לפתוח את השבוע לתיקון".',
    '"חסר" באדום: כמה עובדים עוד צריך כדי להגיע לשלושה.',
+   'כפתור "שעות": כמה משמרות וכמה שעות כל עובד עשה בשבוע. כמה שעות יש במשמרת קובעים בהגדרות.',
    'נוח יותר כשהטלפון שוכב על הצד.'].forEach(t=>{const li=el('li');li.append(el('span','t',t));nl.append(li)});
   help.append(nl);app.append(help);
 
@@ -382,6 +390,17 @@ function drawManager(app){
   const tk=el('button','big plain','הכנס את העדכון');
   tk.onclick=()=>{if(!take(ta.value))ui.msg='לא מצאתי עדכון בהודעה הזאת.';draw()};
   sec.append(tk);set.append(sec);
+
+  // שעות במשמרת
+  sec=fold('כמה שעות בכל משמרת','len');
+  [0,2,1].forEach(i=>{const row=el('div','wk'),rr=el('div','row');
+    const mi=el('button','sm','−'),pl=el('button','sm','+');mi.type=pl.type='button';
+    mi.setAttribute('aria-label','פחות שעות ב'+PARTS[i]);pl.setAttribute('aria-label','יותר שעות ב'+PARTS[i]);
+    mi.onclick=()=>{st.len[i]=Math.max(0,st.len[i]-0.5);save();draw()};pl.onclick=()=>{st.len[i]=Math.min(16,st.len[i]+0.5);save();draw()};
+    const nm=el('b','',PARTS[i]);nm.style.minWidth='80px';
+    rr.append(nm,mi,el('span','num',String(st.len[i])),pl,el('span','note','שעות'));row.append(rr);sec.append(row)});
+  sec.append(el('p','note','לפי זה האפליקציה סופרת לכל עובד כמה שעות הוא עשה בשבוע. רואים את זה בכפתור "שעות".'));
+  set.append(sec);
 
   // ימים
   sec=fold('מתי העסק עובד','o');
