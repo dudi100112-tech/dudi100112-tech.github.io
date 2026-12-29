@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סידור עבודה שבועי</title>
+<meta name="claude:search" content="סידור עבודה שבועי לעסק קטן, בשתי משמרות, בוקר וערב, שלושה עובדים בכל משמרת. למנהל יש מסך משלו: עובדים, צורה לכל עובד, עובדים מחזקים עם מספר משמרות, הזמנה בקוד סריקה, וכפתור שבונה את הסידור מראשון עד ראשון. לעובד יש מסך משלו: שם, חופש או משמרות שהוא יכול, ושליחה למנהל בוואטסאפ. לוח משמרות, שיבוץ עובדים, shift schedule.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo-192.png">
+<link rel="apple-touch-icon" href="logo-192.png">
+<meta name="theme-color" content="#14324d">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d2530;--soft:#5d6774;--line:#d9d3c6;--go:#1f7a4d;--warn:#b3261e;--wa:#128c4a}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--card:#1f252c;--ink:#f1eee7;--soft:#a9b2bd;--line:#39424d;--go:#3fae78;--warn:#ff8a80;--wa:#3fbf7a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Hebrew",sans-serif;font-size:19px;line-height:1.45}
+main{max-width:900px;margin:0 auto;padding:14px 12px 40px}
+h1{font-size:28px;margin:6px 0 2px;text-align:center}
+.logo{display:block;margin:0 auto;border-radius:14px}
+h2{font-size:22px;margin:0 0 10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+button,a.big{font:inherit;color:inherit;cursor:pointer}
+input,textarea{font:inherit;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:12px;padding:8px;width:100%;min-width:0}
+.sub{text-align:center;color:var(--soft);font-size:17px;margin:0}
+.shape{font-size:30px;line-height:1;width:36px;text-align:center;flex:none;display:inline-block}
+.big{display:block;width:100%;min-height:64px;border:0;border-radius:16px;font-size:22px;font-weight:bold;color:#fff;margin-top:14px;text-align:center;text-decoration:none;padding:16px 8px}
+.big.red{background:var(--warn)}.big.green{background:var(--go)}.big.wa{background:var(--wa)}.big.plain{background:transparent;color:var(--ink);border:2px solid var(--line)}
+@media (prefers-color-scheme:dark){.big{color:#10141a}.big.plain{color:var(--ink)}}
+.msg{color:var(--soft);margin:8px 0 0;min-height:1.4em}
+.step{font-weight:bold;margin:12px 0 6px}
+.pick{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+.pick.p{grid-template-columns:repeat(3,1fr)}
+.pick button{min-height:54px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:bold;padding:4px;font-size:17px}
+.pick button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.pick button.on .shape{color:var(--bg)!important}
+.pick button:disabled{opacity:.35}
+.wk{border-top:1px solid var(--line);padding:10px 0}
+.wk .top{display:flex;align-items:center;gap:8px}
+.wk .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.sm{min-height:46px;min-width:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px;font-weight:bold}
+.sm.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.num{min-width:34px;text-align:center;font-weight:bold;font-size:22px}
+.note{color:var(--soft);font-size:15px}
+.offs{list-style:none;padding:0;margin:12px 0 0}
+.offs li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+.offs li span.t{flex:1}
+.dayrow{border-top:1px solid var(--line);padding:8px 0}
+.dayrow b{display:block;margin-bottom:6px}
+.sched{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}
+.sched th,.sched td{border:1px solid var(--line);padding:6px 4px;text-align:center;vertical-align:top}
+.sched td.day{font-weight:bold;width:27%}
+.who{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .shape{font-size:20px;width:auto}
+.miss{display:block;color:var(--warn);font-weight:bold;font-size:15px}
+.rest{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.qr{display:flex;justify-content:center;margin:12px 0}
+.qr img,.qr canvas{background:#fff;padding:8px;border-radius:8px;max-width:100%;height:auto}
+details.fold{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+details.fold summary{font-size:22px;font-weight:bold;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.grid{width:100%;border-collapse:collapse;table-layout:fixed}
+.grid th,.grid td{border:1px solid var(--line);padding:4px 0;text-align:center;vertical-align:top}
+.grid th{font-size:15px}
+.grid td{height:84px}
+.grid tr.noon td{height:38px;padding:2px 0}
+.grid tr.noon .shape{font-size:24px;line-height:1.1}
+
+.grid th.part{font-size:14px;width:15%}
+.grid .shape{display:inline-block;width:auto;font-size:24px;line-height:1.2;margin:0 1px}
+.grid td.tap{cursor:pointer}
+.grid .shape.slot{display:block;font-size:21px;line-height:23px;margin:0}
+
+.grid td.arm{background:var(--bg)}
+.pcol{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pcol input{font-size:14px;padding:4px 2px;text-align:center;border-width:1px;border-radius:8px}
+.pcol button{width:100%}
+.pick button.sel{box-shadow:0 0 0 4px var(--go)}
+.pick button.twice{border:4px solid #e0a400}
+.grid td.no{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 8px);cursor:not-allowed}
+.grid th.part input{font-size:12px;padding:2px;border-width:1px;border-radius:6px;text-align:center;margin-top:2px}
+.grid th.part small{display:block;font-size:12px;font-weight:normal}
+.stick{position:sticky;top:0;z-index:2;background:var(--card);padding:8px 4px}
+.stick .msg{margin:0 0 6px;color:var(--warn);font-weight:bold;min-height:0}
+.grid .miss{font-size:12px}
+.foot{text-align:center;color:var(--soft);font-size:15px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="logo-192.png" alt="" width="64" height="64">
+<h1>סידור עבודה שבועי</h1>
+<p class="sub" id="sub">שתי משמרות · שלושה בכל משמרת</p>
+<div id="app"></div>
+<p class="foot">דודי לידור</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const SHAPES=['●','■','♛','▲','⬢','★','◆','✚','♥','⬟','✿','☀'];
+const COLORS=['#2f80ed','#27ae60','#c9920a','#a04fc9','#e2574c','#0fa3a3','#e07b1f','#d6478f','#7a8794','#5b6ee1','#3d9970','#b5651d'];
+const DEFN=['עובד עיגול','עובד מרובע','מנהל','עובד משולש'];
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת','ראשון הבא'];
+const PARTS=['בוקר','ערב','צהריים'];
+const OPENS=['שתי משמרות','רק בוקר','רק ערב','סגור'];
+const DAYL=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','שבת','א׳'];
+const DEFOPEN=[0,0,0,0,0,1,2,0];
+const KEY='sidur-avoda-v1';
+const HOME='https://dudi100112-tech.github.io/sidur/';
+const BASE=location.hostname.endsWith('github.io')?location.href.split('#')[0]:HOME;
+let st=null,ui={clr:null,arm:null,msg:'',gmsg:'',inv:null,del:null,open:{},pick:null,sel:{w:null,d:null,p:null}};
+
+const $=id=>document.getElementById(id);
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function shp(i){const s=el('span','shape',SHAPES[i%SHAPES.length]);s.style.color=COLORS[i%COLORS.length];return s}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}}
+function phone(p){p=(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='972'+p.slice(1);return p}
+function wa(ph,text){return 'https://wa.me/'+phone(ph)+'?text='+encodeURIComponent(text)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function newManager(){return {v:2,role:'m',hex:true,workers:DEFN.map((n,i)=>({id:i,shape:i,name:n,kind:'r',quota:3})).concat([{id:4,shape:4,name:'עובד מחזק',kind:'t',quota:3}]),open:DEFOPEN.slice(),offs:[],can:{},built:false,phone:''}}
+function crownFirst(){if(st&&st.role==='m'){st.workers.sort((a,b)=>(b.shape===2)-(a.shape===2))}}
+function load(d){
+  let s=d&&(d.role||d.names)?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  if(!s)return;
+  if(s.v===2){st=s;
+    if(st.role==='m'&&!st.hex){st.hex=true;if(!st.workers.some(w=>w.shape===4))st.workers.push({id:Math.max(-1,...st.workers.map(w=>w.id))+1,shape:4,name:'עובד מחזק',kind:'t',quota:3});save()}
+    return}
+  if(Array.isArray(s.names)){ // גרסה ראשונה
+    st=newManager();s.names.forEach((n,i)=>{if(st.workers[i])st.workers[i].name=n});
+if(Array.isArray(s.open)&&s.open.length===8)st.open=s.open;st.built=!!s.built;save();
+  }
+}
+function shiftOpen(open,d,s){const o=open[d];if(s===2)return o===0;return o===0||(o===1&&s===0)||(o===2&&s===1)}
+function range(from){
+  if(!from)return '';const a=new Date(from+'T12:00:00');if(isNaN(a))return '';
+  const b=new Date(a);b.setDate(a.getDate()+7);const f=x=>x.getDate()+'.'+(x.getMonth()+1)+'.'+String(x.getFullYear()).slice(2);
+  return 'מ־'+f(a)+' עד '+f(b);
+}
+function wname(w){return (w.name||'').trim()||('עובד '+SHAPES[w.shape%SHAPES.length])}
+
+/* ---------- קבלת קישור ---------- */
+function take(text){
+  const m=/([uj])-([A-Za-z0-9_-]{8,})/.exec(text||'');if(!m)return false;
+  const o=dec(m[2]);if(!Array.isArray(o))return false;
+  if(m[1]==='j'){
+    if(st&&st.role==='m'){ui.msg='זו הזמנה לעובד. הטלפון הזה מוגדר כמנהל, אז היא לא נפתחה כאן.';return true}
+    const keep=st&&st.role==='w'&&st.me.id===o[0]?st:null;
+    st={v:2,role:'w',me:{id:o[0],shape:o[1],name:keep?keep.me.name:(o[2]||''),kind:o[3],quota:o[4]},
+        open:String(o[5]).split('').map(Number),mphone:o[6]||'',hours:Array.isArray(o[7])?o[7]:['',''],from:o[8]||'',offs:keep?keep.offs:[],can:keep?keep.can:[]};
+    save();return true;
+  }
+  if(!st||st.role!=='m'){ui.msg='זה עדכון למנהל. צריך לפתוח אותו בטלפון של המנהל.';return true}
+  const w=st.workers.find(x=>x.id===o[0]);
+  if(!w){ui.msg='הגיע עדכון מעובד שלא נמצא ברשימה.';return true}
+  if(o[1])w.name=o[1];
+  st.can[w.id]=o[3]||[];w.got=true;save();
+  ui.msg='התקבל עדכון חדש מ'+wname(w)+' '+SHAPES[w.shape%SHAPES.length];
+  return true;
+}
+function fromHash(){
+  const h=location.hash||'';
+  if(take(h)){try{history.replaceState(null,'',BASE)}catch(e){}}
+}
+
+/* ---------- מסך פתיחה ---------- */
+function drawStart(app){
+  const s=el('section');s.append(el('h2','','מי אתה?'));
+  const m=el('button','big green','אני המנהל');m.onclick=()=>{st=newManager();crownFirst();save();draw()};
+  s.append(m);
+  s.append(el('p','msg','עובד? בקש מהמנהל הזמנה: קוד לסריקה או הודעה בוואטסאפ. לוחצים עליה, והאפליקציה נפתחת עם הצורה שלך.'));
+  if(ui.msg)s.append(el('p','msg',ui.msg));
+  app.append(s);
+}
+
+/* ---------- בורר חופש ---------- */
+function vacPicker(sec,workers,onAdd){
+  const sel=ui.sel;
+  if(workers){
+    sec.append(el('div','step','1. מי בחופש?'));
+    const pw=el('div','pick');
+    workers.forEach(w=>{const b=el('button',sel.w===w.id?'on':'');b.type='button';b.append(shp(w.shape));b.setAttribute('aria-label',wname(w));b.onclick=()=>{sel.w=w.id;draw()};pw.append(b)});
+    sec.append(pw);
+  }
+  sec.append(el('div','step',(workers?'2':'1')+'. באיזה יום?'));
+  const pd=el('div','pick');
+  DAYS.forEach((t,i)=>{const b=el('button',sel.d===i?'on':'',t);b.type='button';b.onclick=()=>{sel.d=i;draw()};pd.append(b)});
+  sec.append(pd);
+  sec.append(el('div','step',(workers?'3':'2')+'. מתי?'));
+  const pp=el('div','pick p');
+  PARTS.forEach((t,i)=>{const b=el('button',sel.p===i?'on':'',t);b.type='button';b.onclick=()=>{sel.p=i;draw()};pp.append(b)});
+  sec.append(pp);
+  const add=el('button','big red','סמן חופש');
+  add.onclick=()=>{
+    if((workers&&sel.w==null)||sel.d==null||sel.p==null){ui.msg=workers?'צריך לבחור עובד, יום ומתי.':'צריך לבחור יום ומתי.';draw();return}
+    onAdd(sel.w,sel.d,sel.p);ui.sel={w:null,d:null,p:null};draw();
+  };
+  sec.append(add);
+}
+
+/* ---------- מסך מנהל ---------- */
+function has(list,d,s){return (list||[]).some(c=>c[0]===d&&c[1]===s)}
+function toggle(list,d,s){return has(list,d,s)?list.filter(c=>!(c[0]===d&&c[1]===s)):(list||[]).concat([[d,s]])}
+function build(){
+  const count={},rows=[];st.workers.forEach(w=>count[w.id]=0);
+  for(let d=0;d<DAYS.length;d++){
+    const row=[];
+    for(let s=0;s<2;s++){
+      if(!shiftOpen(st.open,d,s)){row.push({closed:true});continue}
+      const on=st.workers.filter(w=>has(st.can[w.id],d,s));on.forEach(w=>count[w.id]++);
+      row.push({on,miss:Math.max(0,3-on.length)});
+    }
+    row.push(shiftOpen(st.open,d,2)?{on:st.workers.filter(w=>has(st.can[w.id],d,2)),miss:0}:{closed:true});
+    rows.push(row);
+  }
+  return {rows,count};
+}
+function drawGrid(sec,open,get,tap,hours,canEdit,clearDay){
+  const t=el('table','grid'),hr=el('tr');hr.append(el('th','part',''));
+  DAYL.forEach((h,d)=>{const th=el('th','',ui.clr===d&&clearDay?'למחוק?':h);
+    if(clearDay){th.style.cursor='pointer';th.tabIndex=0;th.setAttribute('role','button');th.setAttribute('aria-label','למחוק את יום '+DAYS[d]);
+      if(ui.clr===d)th.style.color='var(--warn)';
+      th.onclick=()=>{if(ui.clr===d){ui.clr=null;clearDay(d)}else{ui.clr=d;draw()}}}
+    hr.append(th)});t.append(hr);
+  [0,2,1].forEach(s=>{
+    const tr=el('tr'),th=el('th','part',PARTS[s]);
+    if(s===2){tr.className='noon'}
+    else if(canEdit){const hi=el('input');hi.value=hours[s]||'';hi.setAttribute('aria-label','שעות '+PARTS[s]);hi.oninput=()=>{hours[s]=hi.value;save()};th.append(hi)}
+    else if(hours&&hours[s])th.append(el('small','',hours[s]));
+    tr.append(th);
+    for(let d=0;d<DAYS.length;d++){
+      const td=el('td');
+      if(!shiftOpen(open,d,s)){td.className='no';td.setAttribute('aria-label','סגור')}
+      else{
+        const c=get(d,s);td.className='tap'+(c.mine?' mine':'')+(c.arm?' arm':c.no?' no':'')+(c.dbl?' dbl':'');td.tabIndex=0;td.setAttribute('role','button');
+        td.setAttribute('aria-label','יום '+DAYS[d]+' '+PARTS[s]);
+        (c.slots||c.on).forEach(w=>{const x=shp(w.shape);x.title=wname(w);if(c.slots){x.classList.add('slot');if(!c.on.includes(w))x.style.visibility='hidden'}td.append(x)});
+        if(c.miss>0)td.append(el('span','miss','חסר '+c.miss));
+        td.onclick=()=>tap(d,s);td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(d,s)}};
+      }
+      tr.append(td);
+    }
+    t.append(tr);
+  });
+  sec.append(t);
+}
+function schedText(rows){
+  const boss=st.workers.find(w=>w.shape===2);
+  let t='הודעה מהמנהל'+(boss&&boss.name.trim()?' '+boss.name.trim():'')+': זה סידור העבודה השבועי'+(range(st.from)?' '+range(st.from):'')+(st.closed?'. הסידור סגור.':'')+'\n';
+  rows.forEach((row,d)=>{
+    t+='\n'+DAYS[d]+':\n';
+    [0,2,1].forEach(s=>{const c=row[s];if(s===2&&(c.closed||!c.on.length))return;t+='  '+PARTS[s]+' – '+(c.closed?'סגור':(c.on.map(wname).join(', ')||'אין עובדים')+(c.miss>0?' (חסר '+c.miss+')':''))+'\n'});
+  });
+  return t;
+}
+function fold(title,key){const d=el('details','fold');if(ui.open[key])d.open=true;d.append(el('summary','',title));d.addEventListener('toggle',()=>{ui.open[key]=d.open});return d}
+function inviteLink(w){return BASE+'#j-'+enc([w.id,w.shape,w.name,w.kind,w.quota,st.open.join(''),phone(st.phone),st.hours||['',''],st.from||''])}
+function drawManager(app){
+  $('sub').textContent='מסך המנהל ♛ · שלושה בכל משמרת';
+
+  // הסידור, למעלה
+  let sec=el('section');sec.id='sched';sec.append(el('h2','','סידור שבועי '+(range(st.from)||'מתאריך עד תאריך')));
+  if(!st.closed){const dr=el('div','row');dr.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:8px';
+    const di=el('input');di.type='date';di.value=st.from||'';di.style.maxWidth='220px';di.setAttribute('aria-label','יום ראשון שבו השבוע מתחיל');
+    di.onchange=()=>{st.from=di.value;save();draw()};dr.append(el('span','note','מתחיל ביום ראשון:'),di);sec.append(dr)}
+  if(ui.pick==null||!st.workers.some(w=>w.id===ui.pick))ui.pick=st.workers.length?st.workers[0].id:null;
+  if(!Array.isArray(st.hours))st.hours=['',''];
+  const stick=el('div','stick'),pk=el('div','pick');pk.style.gridTemplateColumns='repeat('+Math.max(4,st.workers.length)+',1fr)';
+  st.workers.forEach(w=>{const tw=w.shape!==2&&DAYS.some((_,d)=>has(st.can[w.id],d,0)&&has(st.can[w.id],d,1));
+    const col=el('div','pcol'),ni=el('input');ni.value=w.name;ni.placeholder='שם';ni.setAttribute('aria-label','שם של '+SHAPES[w.shape%SHAPES.length]);
+    ni.oninput=()=>{w.name=ni.value;save()};ni.onchange=()=>draw();
+    const b=el('button',(ui.pick===w.id?'sel':'')+(tw?' twice':''));b.type='button';b.append(shp(w.shape));b.setAttribute('aria-label',wname(w)+(tw?', עובד פעמיים באותו יום':''));b.onclick=()=>{ui.pick=w.id;ui.arm=null;draw()};
+    col.append(ni,b);pk.append(col)});
+  stick.append(pk);sec.append(stick);
+  const r=build();
+  const mine=()=>st.can[ui.pick]||[];
+  const pw=st.workers.find(x=>x.id===ui.pick),blocked=(d,s)=>s!==2&&pw&&pw.shape!==2&&!has(mine(),d,s)&&has(mine(),d,1-s);
+  drawGrid(sec,st.open,(d,s)=>({on:r.rows[d][s].on,slots:s===2?null:st.workers,miss:r.rows[d][s].miss,mine:has(mine(),d,s),no:blocked(d,s),arm:!!(ui.arm&&ui.arm[0]===d&&ui.arm[1]===s&&blocked(d,s)),}),
+    (d,s)=>{if(ui.pick==null||st.closed)return;
+      if(blocked(d,s)&&!(ui.arm&&ui.arm[0]===d&&ui.arm[1]===s)){ui.arm=[d,s];draw();return}
+      ui.arm=null;
+      ui.gmsg='';
+      if(s===2&&!has(mine(),d,2))st.workers.forEach(w=>{if(has(st.can[w.id],d,2))st.can[w.id]=toggle(st.can[w.id],d,2)});
+      ui.clr=null;st.can[ui.pick]=toggle(mine(),d,s);save();draw()},st.hours,true,
+    st.closed?null:d=>{st.workers.forEach(w=>{st.can[w.id]=(st.can[w.id]||[]).filter(c=>c[0]!==d)});save();draw()});
+  const nmiss=r.rows.reduce((n,row)=>n+row.filter(c=>!c.closed&&c.miss>0).length,0);
+  if(st.closed){const ok=el('p','msg','השבוע סגור ✓ '+(nmiss?'חסרים עובדים ב-'+nmiss+' משמרות.':'כולם משובצים.'));ok.style.color=nmiss?'var(--warn)':'var(--go)';ok.style.fontWeight='bold';ok.style.fontSize='22px';sec.append(ok)}
+  const cb=el('button','big '+(st.closed?'plain':'green'),st.closed?'לפתוח את השבוע לתיקון':'לסגור את השבוע');
+  if(st.closed){const sa=el('a','big wa','להודיע לעובדים: זה סידור העבודה השבועי');sa.href=wa('',schedText(r.rows));sa.target='_blank';sa.rel='noopener';sec.append(sa)}
+  cb.onclick=()=>{st.closed=!st.closed;ui.arm=ui.clr=null;save();draw()};sec.append(cb);
+  const ul2=el('ul','offs');
+  st.workers.forEach(w=>{const li=el('li');li.append(shp(w.shape),el('span','t',wname(w)+' – '+r.count[w.id]+' משמרות'+(w.kind==='t'?' מתוך '+w.quota:'')));ul2.append(li)});
+  sec.append(ul2);
+  if(ui.msg)sec.append(el('p','msg',ui.msg));
+  app.append(sec);
+  const help=fold('הסבר','help'),set=fold('הגדרות','set');
+  const nl=el('ul','offs');
+  ['בוחרים צורה למעלה, ואז נוגעים במשבצת שבה היא עובדת. נגיעה נוספת מוחקת.',
+   'משבצת עם פסים: המשמרת סגורה.',
+   'עובד שסומן בבוקר: הערב שלו באותו יום בפסים. רוצים בכל זאת? שתי נגיעות: הראשונה מורידה את הפסים, השנייה שמה אותו.',
+   'הכתר, המנהל, יכול בוקר וגם ערב בלי זה.',
+   'בצהריים יש מקום לאדם אחד בלבד, לחיזוק.',
+   'למחוק יום שלם: נוגעים באות של היום למעלה, ואז נוגעים שוב ב"למחוק?".',
+   '"לסגור את השבוע": נועל את הדף, ואי אפשר לשנות בו עד שלוחצים "לפתוח את השבוע לתיקון".',
+   '"חסר" באדום: כמה עובדים עוד צריך כדי להגיע לשלושה.',
+   'נוח יותר כשהטלפון שוכב על הצד.'].forEach(t=>{const li=el('li');li.append(el('span','t',t));nl.append(li)});
+  help.append(nl);app.append(help);
+
+  // עובדים
+  sec=fold('העובדים','w');
+  st.workers.forEach(w=>{
+    const box=el('div','wk'),top=el('div','top');top.append(shp(w.shape));
+    const inp=el('input');inp.value=w.name;inp.setAttribute('aria-label','שם');
+    inp.oninput=()=>{w.name=inp.value;save()};inp.onchange=()=>draw();
+    top.append(inp);box.append(top);
+    const row=el('div','row');
+    const k1=el('button','sm'+(w.kind==='r'?' on':''),'קבוע'),k2=el('button','sm'+(w.kind==='t'?' on':''),'מחזק');
+    k1.onclick=()=>{w.kind='r';save();draw()};k2.onclick=()=>{w.kind='t';save();draw()};
+    row.append(k1,k2);
+    if(w.kind==='t'){
+      const mi=el('button','sm','−'),pl=el('button','sm','+');
+      mi.setAttribute('aria-label','פחות משמרות');pl.setAttribute('aria-label','יותר משמרות');
+      mi.onclick=()=>{w.quota=Math.max(1,w.quota-1);save();draw()};pl.onclick=()=>{w.quota=Math.min(14,w.quota+1);save();draw()};
+      row.append(mi,el('span','num',String(w.quota)),pl,el('span','note','משמרות בשבוע'));
+    }
+    box.append(row);
+    const row2=el('div','row');
+    const iv=el('button','sm'+(ui.inv===w.id?' on':''),'הזמנה לטלפון שלו');iv.onclick=()=>{ui.inv=ui.inv===w.id?null:w.id;draw()};
+    const dl=el('button','sm',ui.del===w.id?'בטוח למחוק?':'✕');dl.setAttribute('aria-label','למחוק עובד');
+    dl.onclick=()=>{if(ui.del!==w.id){ui.del=w.id;draw();return}
+      st.workers=st.workers.filter(x=>x!==w);st.offs=st.offs.filter(o=>o.w!==w.id);delete st.can[w.id];ui.del=null;save();draw()};
+    row2.append(iv,dl);
+    if(w.kind==='t'&&!(st.can[w.id]||[]).length)row2.append(el('span','note','עוד לא שלח משמרות'));
+    box.append(row2);
+    if(ui.inv===w.id){
+      const link=inviteLink(w);
+      box.append(el('p','msg','העובד סורק את הקוד, או לוחץ על ההודעה בוואטסאפ, והאפליקציה נפתחת אצלו עם הצורה שלו.'));
+      const q=el('div','qr');box.append(q);
+      try{if(window.QRCode)new QRCode(q,{text:link,width:260,height:260,correctLevel:QRCode.CorrectLevel.L})}catch(e){}
+      const a=el('a','big wa','שלח לו הזמנה בוואטסאפ');a.href=wa('', 'הזמנה לסידור העבודה. לוחצים כאן: '+link);a.target='_blank';a.rel='noopener';
+      box.append(a);
+    }
+    sec.append(box);
+  });
+  const add=el('button','big plain','+ הוסף עובד חדש');
+  add.onclick=()=>{
+    const used=st.workers.map(w=>w.shape);let sh=0;while(used.includes(sh))sh++;
+    const id=Math.max(-1,...st.workers.map(w=>w.id))+1;
+    st.workers.push({id,shape:sh,name:'',kind:'t',quota:3});save();draw();
+  };
+  sec.append(add);
+  sec.append(el('div','step','הטלפון של המנהל בוואטסאפ'));
+  const ph=el('input');ph.type='tel';ph.inputMode='tel';ph.value=st.phone;ph.placeholder='לא חובה';ph.oninput=()=>{st.phone=ph.value;save()};
+  sec.append(ph,el('p','note','אם ממלאים, העדכון של העובד נפתח ישר בשיחה עם המנהל.'));
+  set.append(sec);
+
+  // קבלת עדכון
+  sec=fold('עדכון מעובד','u');
+  sec.append(el('p','note','לוחצים על ההודעה שהעובד שלח בוואטסאפ. אם זה לא נפתח כאן, מדביקים את ההודעה בתיבה:'));
+  const ta=el('textarea');ta.rows=2;ta.setAttribute('aria-label','הדבק עדכון');sec.append(ta);
+  const tk=el('button','big plain','הכנס את העדכון');
+  tk.onclick=()=>{if(!take(ta.value))ui.msg='לא מצאתי עדכון בהודעה הזאת.';draw()};
+  sec.append(tk);set.append(sec);
+
+  // ימים
+  sec=fold('מתי העסק עובד','o');
+  DAYS.forEach((t,d)=>{
+    const row=el('div','dayrow');row.append(el('b','',t));const p=el('div','pick');
+    OPENS.forEach((txt,o)=>{const b=el('button',st.open[d]===o?'on':'',txt);b.type='button';b.style.fontSize='16px';b.onclick=()=>{st.open[d]=o;save();draw()};p.append(b)});
+    row.append(p);sec.append(row);
+  });
+  set.append(sec);
+  sec=fold('הקוד הדיגיטלי של האפליקציה','q');
+  sec.append(el('p','note','מי שסורק את הקוד הזה פותח את האפליקציה בטלפון שלו. לעובד עדיף לשלוח הזמנה משלו, מתוך "העובדים".'));
+  const qq=el('div','qr');sec.append(qq);
+  try{if(window.QRCode)new QRCode(qq,{text:BASE,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
+  const al=el('a','',BASE);al.href=BASE;al.target='_blank';al.rel='noopener';al.style.cssText='display:block;text-align:center;direction:ltr;word-break:break-all;font-size:15px';sec.append(al);
+  const sh=el('a','big wa','שלח את האפליקציה בוואטסאפ');sh.href=wa('','סידור עבודה שבועי, דודי לידור: '+BASE);sh.target='_blank';sh.rel='noopener';sec.append(sh);
+  set.append(sec);
+  app.append(set);
+
+}
+
+/* ---------- מסך עובד ---------- */
+function updateLink(){
+  const me=st.me;
+  return BASE+'#u-'+enc([me.id,me.name.trim(),[],st.can]);
+}
+function drawWorker(app){
+  const me=st.me;$('sub').textContent='המסך של העובד';
+  let sec=el('section');const top=el('div','wk');top.style.borderTop='0';
+  const tt=el('div','top');tt.append(shp(me.shape));
+  const inp=el('input');inp.value=me.name;inp.placeholder='השם שלך';inp.setAttribute('aria-label','השם שלך');
+  inp.oninput=()=>{me.name=inp.value;save();const a=$('send');if(a)a.href=sendHref()};
+  tt.append(inp);top.append(tt);sec.append(el('h2','','השם שלך'),top);app.append(sec);
+
+  sec=el('section');sec.append(el('h2','','איפה אני עובד'+(range(st.from)?' – '+range(st.from):'')));
+  if(me.kind==='t')sec.append(el('p','msg','המנהל ביקש '+me.quota+' משמרות. סימנת '+st.can.length+'.'));
+  drawGrid(sec,st.open,(d,s)=>{const on=has(st.can,d,s);return {on:on?[me]:[],miss:0,mine:on,no:!on&&has(st.can,d,1-s)}},
+    (d,s)=>{if(!has(st.can,d,s)&&has(st.can,d,1-s)){ui.gmsg='כבר סימנת את היום הזה ב'+PARTS[1-s]+'. אי אפשר לעבוד פעמיים באותו יום.';draw();return}
+      ui.gmsg='';st.can=toggle(st.can,d,s);save();draw()},st.hours,false);
+  app.append(sec);
+
+  sec=el('section');sec.append(el('h2','','לשלוח למנהל'));
+  const a=el('a','big wa','שלח למנהל בוואטסאפ');a.id='send';a.href=sendHref();a.target='_blank';a.rel='noopener';sec.append(a);
+  app.append(sec);
+  const help=fold('הסבר','help'),nl=el('ul','offs');
+  ['נוגעים בכל משבצת שבה אתה עובד. נגיעה נוספת מוחקת.',
+   'משבצת עם פסים: סגור, או שכבר סימנת את אותו יום. אי אפשר בוקר וגם ערב.',
+   'בסוף לוחצים "שלח למנהל בוואטסאפ", שולחים את ההודעה, והמנהל לוחץ עליה.',
+   'נוח יותר כשהטלפון שוכב על הצד.'].forEach(t=>{const li=el('li');li.append(el('span','t',t));nl.append(li)});
+  help.append(nl);app.append(help);
+}
+function sendHref(){return wa(st.mphone,'עדכון לסידור העבודה מ'+(st.me.name.trim()||'עובד '+SHAPES[st.me.shape%SHAPES.length])+'. לוחצים כאן: '+updateLink())}
+
+function draw(){
+  const app=$('app');app.textContent='';
+  if(ui.off){const s=el('section');s.append(el('h2','','האפליקציה כבויה כרגע'),el('p','msg','דודי לידור כיבה אותה. כשהוא ידליק, היא תחזור לעבוד.'));app.append(s);return}
+  if(!st)drawStart(app);else if(st.role==='m')drawManager(app);else drawWorker(app);
+}
+function start(d){
+  load(d);crownFirst();fromHash();draw();
+  addEventListener('hashchange',()=>{fromHash();draw()});
+  window.claude?.hot?.snapshot(()=>st||{});
+  if(location.hostname.endsWith('github.io'))fetch('status.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.on===false){ui.off=true;draw()}}).catch(()=>{});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
