@@ -81,7 +81,20 @@ details.fold summary{font-size:22px;font-weight:bold;cursor:pointer;min-height:4
 .stick{position:sticky;top:0;z-index:2;background:var(--card);padding:8px 4px}
 .stick .msg{margin:0 0 6px;color:var(--warn);font-weight:bold;min-height:0}
 .grid .miss{font-size:12px}
-.foot{text-align:center;color:var(--soft);font-size:15px;margin-top:16px}
+.foot{text-align:left;color:var(--soft);font-size:15px;margin-top:16px}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  :root{--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--line:#888;--go:#1f7a4d;--warn:#b3261e}
+  body{background:#fff;font-size:15px}
+  main{max-width:none;padding:0}
+  .sub,.stick,.big,details,#sched .row,#sched .msg{display:none!important}
+  section{border:0;padding:0;margin:0}
+  .logo{width:48px;height:48px;margin:0}
+  .grid td{height:26mm}.grid tr.noon td{height:12mm}
+  .grid th.part input{border:0}
+  .offs{display:flex;flex-wrap:wrap;gap:4mm 10mm;margin-top:4mm}.offs li{border:0;padding:0}
+  .foot{position:fixed;left:0;bottom:0;margin:0;color:#000}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -91,7 +104,7 @@ details.fold summary{font-size:22px;font-weight:bold;cursor:pointer;min-height:4
 <h1>סידור עבודה שבועי</h1>
 <p class="sub" id="sub">שתי משמרות · שלושה בכל משמרת</p>
 <div id="app"></div>
-<p class="foot">דודי לידור</p>
+<p class="foot">מיוצר ומוגן על ידי דודי לידור<br><span dir="ltr">Dudi100112@gmail.com</span></p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -287,6 +300,7 @@ function drawManager(app){
   const cb=el('button','big '+(st.closed?'plain':'green'),st.closed?'לפתוח את השבוע לתיקון':'לסגור את השבוע');
   if(st.closed){const sa=el('a','big wa','להודיע לעובדים: זה סידור העבודה השבועי');sa.href=wa('',schedText(r.rows));sa.target='_blank';sa.rel='noopener';sec.append(sa)}
   cb.onclick=()=>{st.closed=!st.closed;ui.arm=ui.clr=null;save();draw()};sec.append(cb);
+  if(location.hostname.endsWith('github.io')){const pb=el('button','big plain','להדפיס את הסידור על דף A4');pb.onclick=()=>{try{window.print()}catch(e){}};sec.append(pb)}
   const ul2=el('ul','offs');
   st.workers.forEach(w=>{const li=el('li');li.append(shp(w.shape),el('span','t',wname(w)+' – '+r.count[w.id]+' משמרות'+(w.kind==='t'?' מתוך '+w.quota:'')));ul2.append(li)});
   sec.append(ul2);
