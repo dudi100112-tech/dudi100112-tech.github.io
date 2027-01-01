@@ -6929,6 +6929,25 @@ html.dudi-ltr body :not(script):not(style){unicode-bidi:plaintext}
 }catch(e){try{console.error(e)}catch(_){}}})();
 </script>
 
+<script>
+/* ===== 1.1.27ד: כפתור מזג האוויר עם הילד והילדה קטן יותר, ודף הבית קצת יותר צפוף ===== */
+(function(){try{
+ var st=document.createElement("style");st.textContent=
+  "#wxrow{margin-top:4px!important}"+
+  "#wxrow .wxmini,.wxmini{width:56px!important;border-radius:9px!important}"+
+  "#wxrow button[data-a=wx]{padding:2px 6px!important;gap:8px!important}"+
+  "#gmbar{margin-top:4px!important;margin-bottom:0!important}"+
+  "#qrow{margin-top:4px!important;margin-bottom:2px!important}"+
+  ".btn .sc,.sc{top:1px!important;inset-inline-start:1px!important;width:10px!important;height:10px!important;border-width:1px!important;font-size:7px!important}"+
+  ".btn .sc::after{inset:-7px!important}";
+ document.head.appendChild(st);
+ VER='1.1.27ד';
+ NEWS.unshift(['🌤️','מזג האוויר קטן יותר','הכפתור של מזג האוויר עם הילד והילדה קטן יותר, כדי שיהיה פחות לגלול בדף הבית. גם העיגול הקטן של הסימון בכל כפתור קטן יותר.']);
+ if(typeof newsDot==='function')newsDot();
+ var fv=document.querySelector('.foot span');if(fv&&fv.firstChild&&fv.firstChild.nodeType===3)fv.firstChild.nodeValue=fv.firstChild.nodeValue.replace(/גרסה\s+\S+/,'גרסה '+VER);
+}catch(e){try{console.error(e)}catch(_){}}})();
+</script>
+
 <script>window.DUDI_OFF_AT='#v-home';</script>
 <!-- ===== לכבות אצלי: כל אחד יכול לכבות את האפליקציה רק בטלפון שלו ===== -->
 <style>
