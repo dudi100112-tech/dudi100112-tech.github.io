@@ -6248,13 +6248,13 @@ try{var f=document.querySelector('.foot span');if(f&&f.firstChild&&f.firstChild.
 (function(){try{
  var TP=[
   ["📞 אנשים ושיחות","#14803a",["call","whatsapp","message","contacts","family","videoCall","voice","ok"]],
-  ["❤️ בריאות ועזרה","#d9362b",["doctor","meds_btn","sos","pillStock","sosLoc","toilet"]],
+  ["❤️ בריאות ועזרה","#d9362b",["doctor","meds_btn","sos","sos5","pillStock","sosLoc","toilet"]],
   ["📅 יומן וזמן","#7b3fc4",["calendar","myday","alarm","holidays","birthdays"]],
   ["🔍 קריאה וראייה","#1d5fd1",["magnify","readPic","camera","docs","light","glasses","read"]],
   ["🗣️ תרגום","#00796b",["translate","interp","tv"]],
-  ["🎲 פנאי","#c2185b",["games","stocks","football"]],
+  ["🎲 פנאי","#c2185b",["gPairs","gSeq","gTtt","games","stocks","football"]],
   ["🏠 בית וסידורים","#8d5a2b",["gate","taxi","shopping","calc"]],
-  ["⚙️ האפליקציה","#0b3d91",["help","feedback","hand","langs","bit","admin"]]];
+  ["⚙️ האפליקציה","#0b3d91",["explain","help","feedback","hand","langs","bit","admin"]]];
  var OF={};TP.forEach(function(x,i){x[2].forEach(function(k){OF[k]=i})});
  function tpOf(k){return OF.hasOwnProperty(k)?OF[k]:TP.length-1}
  function topicOrder(){var out=[];TP.forEach(function(x){x[2].forEach(function(k){if(k!=="admin")out.push(k)})});
@@ -6671,6 +6671,7 @@ html.dudi-ltr body :not(script):not(style){unicode-bidi:plaintext}
   if(k==="c"||k==="r")s+='<g fill="#fff" opacity=".9"><circle cx="24" cy="22" r="8"/><circle cx="36" cy="18" r="11"/><circle cx="47" cy="24" r="7"/><rect x="17" y="20" width="38" height="11" rx="5.5"/></g>';
   if(rain)s+='<g fill="#1976d2"><ellipse cx="12" cy="52" rx="1.6" ry="3.5"/><ellipse cx="20" cy="76" rx="1.6" ry="3.5"/><ellipse cx="148" cy="58" rx="1.6" ry="3.5"/><ellipse cx="140" cy="82" rx="1.6" ry="3.5"/><ellipse cx="8" cy="92" rx="1.6" ry="3.5"/><ellipse cx="152" cy="96" rx="1.6" ry="3.5"/></g><path d="M80 30v48" stroke="#5d4037" stroke-width="2.5"/><path d="M24 30a56 24 0 0 1 112 0z" fill="#e53935"/>';
   return s+kid(54,false,m)+kid(106,true,m)+'</svg>'}
+ window.bshWxMini=function(){var d=new Date(),x=W[dkey(d)];if(!x||!(x instanceof Array))return null;var h=d.getHours(),rain=x[2]==="r"||x[3]>=50,m=x[0]<=17?"cold":x[0]<=25?"mild":"hot";return {svg:pic(x[2],h>=18||h<6,m,rain),t:+x[0]}};
  function wxCard(){var d=new Date(),x=W[dkey(d)];wxTxt="";
   if(!x||!(x instanceof Array))return '<div class="wxk"><p class="wxn">אין כרגע תחזית להיום. אפשר לראות בכפתור הירוק למטה.</p></div>';
   var t2=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),y=W[dkey(t2)],h=d.getHours();
@@ -6707,7 +6708,7 @@ html.dudi-ltr body :not(script):not(style){unicode-bidi:plaintext}
  var _wxc=A.wxClose;A.wxClose=function(){hush();if(_wxc)_wxc.apply(this,arguments)};
  /* הנתונים של היום מגיעים מקובץ שליד הדף – אותו דבר אצל כולם, גם בלי להיות מחובר */
  function pull(){try{fetch("day.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;
-   if(j.weather&&typeof j.weather==="object"&&!(j.weather instanceof Array))W=j.weather;
+   if(j.weather&&typeof j.weather==="object"&&!(j.weather instanceof Array)){W=j.weather;try{if(window.bshWxDeco)window.bshWxDeco()}catch(e){}}
    if(j.daily&&j.daily.d&&window.bshDaily)window.bshDaily(j.daily)}).catch(function(){})}catch(e){}}
  pull();setInterval(pull,30*60000);
  document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
@@ -6759,6 +6760,127 @@ html.dudi-ltr body :not(script):not(style){unicode-bidi:plaintext}
  NEWS.unshift(['🔊','הקראה שלא שותקת','הרמקולים מנסים קודם קול אחד, ואם הוא לא עונה – את הקול של הטלפון. ואם אין קול בכלל, הטקסט מופיע גדול על המסך עם הסבר.']);
  NEWS.unshift(['❌','איקס עיגול','בכפתור המשחקים יש עכשיו שלושה משחקים, כל אחד בכפתור משלו: זוגות, זכור את הסדר, ואיקס עיגול מול הטלפון.']);
  NEWS.unshift(['⛅','מזג האוויר עם ילד וילדה','בכפתור מזג האוויר רואים ילד וילדה לבושים לפי מזג האוויר של היום, מה ללבוש, ומה יהיה מחר. כפתור ירוק מקריא הכול בקול.']);
+ if(typeof newsDot==='function')newsDot();
+ var fv=document.querySelector('.foot span');if(fv&&fv.firstChild&&fv.firstChild.nodeType===3)fv.firstChild.nodeValue=fv.firstChild.nodeValue.replace(/גרסה\s+\S+/,'גרסה '+VER);
+}catch(e){try{console.error(e)}catch(_){}}})();
+</script>
+
+<script>
+/* ===== 1.1.27ב: חמישה מספרי חירום שבוחרים מאנשי הקשר, כפתור "הסבר על האפליקציה", וקוד דיגיטלי לכל כפתור (#go-שם) ===== */
+(function(){try{
+ var st=document.createElement("style");st.textContent=
+  ".s5r{display:flex;align-items:stretch;gap:8px;margin:8px 0}"+
+  ".s5c,.s5e{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:4px solid #d9362b;border-radius:18px;background:#fff1f0;color:#3a0b07;padding:10px 12px;font-size:22px;font-weight:bold;text-decoration:none;text-align:start;font-family:inherit;min-height:76px}"+
+  ".s5e{border-style:dashed;background:#fff;color:#7a1c14;width:100%;margin:8px 0}"+
+  ".s5c b,.s5e b{flex:none;width:48px;height:48px;border-radius:50%;background:#d9362b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}"+
+  ".s5c span,.s5e span{min-width:0;overflow-wrap:anywhere;line-height:1.25}.s5c small{display:block;font-size:17px;font-weight:normal;direction:ltr;text-align:right;unicode-bidi:isolate}"+
+  ".s5x{flex:none;width:62px;border:3px solid #8d8d8d;border-radius:16px;background:#fff;font-size:26px;font-family:inherit}"+
+  ".exg{border:4px solid var(--c,#1d5fd1);border-radius:18px;background:#fff;padding:10px 12px;margin:10px 0;text-align:start}"+
+  ".exg h4{margin:0 0 4px;font-size:23px;color:var(--c,#0b2a6b)}.exg p{margin:0;font-size:19px;line-height:1.45}"+
+  ".exg button{display:block;width:100%;margin-top:8px;border:0;border-radius:14px;background:var(--c,#1d5fd1);color:#fff;font-size:19px;font-weight:bold;padding:12px 8px;font-family:inherit}";
+ document.head.appendChild(st);
+
+ /* ---------- 1. חירום: חמישה מספרים, 1 עד 5 ---------- */
+ function s5get(){var l=load("sos5",null);if(!(l instanceof Array)||l.length!==5){l=[null,null,null,{n:"אמבולנס – מגן דוד אדום",p:"101"},null]}return l}
+ function s5tel(p){return String(p||"").replace(/[^\d+*#]/g,"")}
+ function s5pick(){return !!(navigator.contacts&&navigator.contacts.select)}
+ function s5show(){var l=s5get(),h='<h3 style="text-align:center;font-size:26px">🆘 חירום – חמישה מספרים</h3><p style="font-size:18px;line-height:1.4;margin:2px 0 6px;text-align:center">לוחצים על מספר – ומתקשרים. העיפרון מחליף את האדם.</p>';
+  for(var i=0;i<5;i++){var x=l[i];
+   if(x&&s5tel(x.p))h+='<div class="s5r"><a class="s5c" href="tel:'+esc(s5tel(x.p))+'"><b>'+(i+1)+'</b><span>'+esc(x.n||"בלי שם")+'<small>'+esc(x.p)+'</small></span></a><button class="s5x" data-a="sos5Edit" data-p="'+i+'" aria-label="להחליף את מספר '+(i+1)+'">✏️</button></div>';
+   else h+='<button class="s5e" data-a="sos5Set" data-p="'+i+'"><b>'+(i+1)+'</b><span>ריק – לוחצים כדי לבחור מאנשי הקשר</span></button>'}
+  h+='<p style="font-size:16px;color:#555;text-align:center;margin:8px 0">המספרים נשמרים רק בטלפון הזה.</p><button class="wide gr" data-a="mclose">'+esc(t("close"))+'</button>';
+  modal(h);$("mbody").scrollTop=0}
+ function s5put(i,n,p){var l=s5get();l[i]=(p?{n:String(n||"").trim(),p:String(p).trim()}:null);save("sos5",l);s5show()}
+ function s5form(i){var x=s5get()[i]||{n:"",p:""};
+  modal('<h3 style="text-align:center;font-size:24px">✏️ מספר '+(i+1)+' בחירום</h3>'+
+   (s5pick()?'<button class="wide g" style="font-size:22px;padding:18px" data-a="sos5Pick" data-p="'+i+'">📇 לבחור מאנשי הקשר</button>':'<p style="font-size:17px;line-height:1.4;background:#fff3cd;border:2px solid #f5c400;border-radius:12px;padding:8px">בחירה מאנשי הקשר עובדת כשפותחים את בשבילך מהסמל שלה במסך הבית. כאן אפשר לכתוב את השם והמספר.</p>')+
+   '<p style="font-size:17px;margin:8px 0 2px">שם</p><input id="s5n" value="'+esc(x.n||"")+'" placeholder="למשל: אמא">'+
+   '<p style="font-size:17px;margin:8px 0 2px">טלפון</p><input id="s5p" type="tel" inputmode="tel" dir="ltr" value="'+esc(x.p||"")+'" placeholder="050-0000000">'+
+   '<button class="wide g" style="font-size:22px" data-a="sos5Save" data-p="'+i+'">✓ שמור</button>'+
+   '<button class="wide r" data-a="sos5Amb" data-p="'+i+'">🚑 לשים כאן אמבולנס 101</button>'+
+   '<button class="wide" data-a="sos5Clear" data-p="'+i+'">🗑 לרוקן את המספר הזה</button>'+
+   '<button class="wide gr" data-a="sos5Open">→ חזרה</button>')}
+ function s5choose(i,elseForm){try{navigator.contacts.select(["name","tel"],{multiple:false}).then(function(r){var c=r&&r[0];if(!c){s5show();return}
+    var n=(c.name&&c.name[0])||"",p=(c.tel&&c.tel[0])||"";if(!p){toast("לאיש הקשר הזה אין מספר טלפון");s5form(i);return}s5put(i,n,p);toast("✓ מספר "+(i+1)+": "+(n||p))}).catch(function(){if(elseForm)s5form(i)})}catch(e){s5form(i)}}
+ Object.assign(A,{
+  sos5Open:function(){mclose();s5show()},
+  sos5Set:function(p){var i=+p;if(s5pick())s5choose(i,true);else s5form(i)},
+  sos5Edit:function(p){s5form(+p)},
+  sos5Pick:function(p){s5choose(+p,false)},
+  sos5Save:function(p){var n=$("s5n").value,ph=$("s5p").value;if(s5tel(ph).length<3){toast("צריך מספר טלפון");return}s5put(+p,n,ph);toast("✓ נשמר")},
+  sos5Amb:function(p){s5put(+p,"אמבולנס – מגן דוד אדום","101")},
+  sos5Clear:function(p){s5put(+p,"","")}
+ });
+
+ /* ---------- 2. הסבר על האפליקציה – קבוצה אחרי קבוצה, עם הקראה ---------- */
+ var EX=[
+  ["📞 אנשים ושיחות","#14803a","כאן מדברים עם האנשים הקרובים בלי לחפש מספרים: להתקשר, לשלוח הודעה בוואטסאפ, שיחת וידאו, וכפתור אני בסדר, ששולח למשפחה הודעה שהכול טוב."],
+  ["❤️ בריאות ועזרה","#d9362b","כאן נמצאים הרופא, התרופות עם תזכורת והסבר על כל כדור, מלאי הכדורים, אמבולנס, כפתור מצוקה ששולח את המקום שלך, וחמישה מספרי חירום, מאחד עד חמש, שבוחרים מאנשי הקשר."],
+  ["📅 יומן וזמן","#7b3fc4","כאן רואים מה יש היום: יומן, שעון מעורר, חגים וימי הולדת. שלושה ימים לפני יום הולדת האפליקציה מזכירה."],
+  ["🔍 קריאה וראייה","#1d5fd1","כאן הטלפון עוזר לעיניים: זכוכית מגדלת, הקראה בקול של מכתב או חשבון שמצלמים, מצלמה ופנס."],
+  ["🗣️ תרגום","#00796b","כאן מתרגמים בין שפות, למשל כשמדברים עם מטפל שלא יודע עברית, או כשרוצים להבין מה אומרים בטלוויזיה."],
+  ["🎲 פנאי","#c2185b","כאן מעבירים את הזמן: שלושה משחקים, זוגות, זכור את הסדר ואיקס עיגול. חדשות הבורסה, שהן מידע בלבד ולא ייעוץ, וכדורגל, מתי המשחק. ולמעלה בדף הבית מזג האוויר, עם ילד וילדה שלבושים לפי היום."],
+  ["🏠 בית וסידורים","#8d5a2b","כאן הדברים של הבית: לפתוח את השער, להזמין מונית, רשימת קניות ומחשבון."],
+  ["⚙️ האפליקציה","#0b3d91","כאן מקבלים עזרה על כל כפתור, שולחים רעיון או הערה לדודי לידור, מעבירים את בשבילך לחבר, ומחליפים שפה. כפתור הניהול הוא רק של בעל האפליקציה."]];
+ var EXO="בשבילך היא אפליקציה שהופכת את הטלפון לפשוט: דף בית אחד, עם כפתורים גדולים וכתב גדול, לאנשים מבוגרים ולכל מי שקשה לו עם הטלפון. הכפתורים מסודרים בקבוצות, לפי נושאים.";
+ function exTxt(i){return EX[i][0].replace(/^\S+\s/,"")+". "+EX[i][2]}
+ A.explain=function(){var h='<h3 style="text-align:center;font-size:26px">📘 הסבר על האפליקציה</h3><p style="font-size:19px;line-height:1.45;margin:4px 0 8px">'+esc(EXO)+'</p>'+
+   '<button class="wide g" style="font-size:22px;padding:18px" data-a="explainSay" data-p="all">🔊 להקריא את כל ההסבר</button>';
+  EX.forEach(function(g,i){h+='<div class="exg" style="--c:'+g[1]+'"><h4>'+esc(g[0])+'</h4><p>'+esc(g[2])+'</p><button data-a="explainSay" data-p="'+i+'">🔊 להקריא</button></div>'});
+  h+='<p style="font-size:16px;color:#555;text-align:center">האפליקציה שבנה דודי לידור</p><button class="wide gr" data-a="explainClose">'+esc(t("close"))+'</button>';
+  modal(h);$("mbody").scrollTop=0};
+ A.explainSay=function(p){if(p==="all")say(EXO+" "+EX.map(function(g,i){return exTxt(i)}).join(" ")+" עד כאן ההסבר.");else say(exTxt(+p))};
+ A.explainClose=function(){try{if(window.bshStop)window.bshStop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}mclose()};
+
+ /* ---------- 3. הכפתורים בדף הבית ---------- */
+ var hi=-1;ITEMS.forEach(function(x,j){if(x[0]==="help")hi=j});
+ if(!ITEMS.some(function(x){return x[0]==="sos5"}))ITEMS.splice(hi<0?ITEMS.length:hi,0,["sos5","🆘","sos5Open",""],["explain","📘","explain",""]);
+ try{T.he.sos5="חירום 1 עד 5";T.he.explain="הסבר על האפליקציה";if(T.en){T.en.sos5="Emergency 1–5";T.en.explain="About the app"}if(T.ru){T.ru.sos5="Экстренные 1–5";T.ru.explain="О приложении"}if(T.ar){T.ar.sos5="طوارئ 1–5";T.ar.explain="عن التطبيق"}}catch(e){}
+ try{HELP.sos5="חמישה מספרי חירום, מאחד עד חמש. לוחצים על מספר ריק ובוחרים מאנשי הקשר את מי לשים שם, למשל אמא, אבא או המטפל. אחר כך לחיצה אחת מתקשרת. העיפרון מחליף את האדם.";
+  HELP.explain="הסבר קצר על כל קבוצה של כפתורים באפליקציה, עם הקראה בקול."}catch(e){}
+ try{VALIAS.sos5="חירום|מספרי חירום";VALIAS.explain="הסבר על האפליקציה|מה יש באפליקציה"}catch(e){}
+
+ /* ---------- 3ב. המשחקים: כל משחק בכפתור משלו בדף הבית, במקום הקובייה ---------- */
+ var gDirect=false;
+ A.gamesDirect=function(p){A.gamesOpen();if($("gamesv").className!=="on")return;gDirect=true;A.gamesGo(p)};
+ var _gb2=A.gamesBack;A.gamesBack=function(){if(gDirect){gDirect=false;_gb2.apply(this,arguments);if($("gamesv").className==="on")_gb2.apply(this,arguments);return}_gb2.apply(this,arguments)};
+ var _go2=A.gamesOpen;A.gamesOpen=function(){gDirect=false;_go2.apply(this,arguments)};
+ var gi=-1;ITEMS.forEach(function(x,j){if(x[0]==="games")gi=j});
+ if(!ITEMS.some(function(x){return x[0]==="gPairs"})){var G3=[["gPairs","🃏","gamesDirect","pairs"],["gSeq","🚦","gamesDirect","seq"],["gTtt","❌","gamesDirect","ttt"]];
+  if(gi>=0)ITEMS.splice.apply(ITEMS,[gi,1].concat(G3));else ITEMS.splice.apply(ITEMS,[ITEMS.length-1,0].concat(G3))}
+ try{T.he.gPairs="משחק זוגות";T.he.gSeq="זכור את הסדר";T.he.gTtt="איקס עיגול";if(T.en){T.en.gPairs="Pairs game";T.en.gSeq="Remember the order";T.en.gTtt="Tic-tac-toe"}if(T.ru){T.ru.gPairs="Пары";T.ru.gSeq="Запомни порядок";T.ru.gTtt="Крестики-нолики"}if(T.ar){T.ar.gPairs="لعبة الأزواج";T.ar.gSeq="تذكّر الترتيب";T.ar.gTtt="إكس أو"}}catch(e){}
+ try{HELP.gPairs="משחק זיכרון: הופכים שני קלפים ומחפשים זוג זהה.";HELP.gSeq="משחק זיכרון: הצבעים נדלקים אחד אחרי השני, ואחר כך לוחצים עליהם באותו סדר.";HELP.gTtt="איקס עיגול מול הטלפון: מי שמסדר שלושה בשורה מנצח."}catch(e){}
+ try{VALIAS.gPairs="זוגות|משחק זוגות";VALIAS.gSeq="זכור את הסדר";VALIAS.gTtt="איקס עיגול|איקס"}catch(e){}
+
+ /* ---------- 3ג. מזג האוויר מדבר לבד כשפותחים אותו, כמו הבורסה והכדורגל ---------- */
+ var wxQuiet=false,_wx2=A.wx;
+ A.wx=function(){_wx2.apply(this,arguments);if(!wxQuiet&&!window.bshMute){try{A.wxSay()}catch(e){}}};
+ var _wmt=A.wxMusicTog;if(_wmt)A.wxMusicTog=function(){wxQuiet=true;try{_wmt.apply(this,arguments)}finally{wxQuiet=false}};
+
+ /* ---------- 3ד. הילד והילדה בדף הבית, בתוך כפתור מזג האוויר שליד הברכה ---------- */
+ var st2=document.createElement("style");st2.textContent="#wxrow button[data-a=wx]{display:flex;align-items:center;justify-content:center;gap:10px}#wxrow .wxmini{flex:none;width:92px;border-radius:12px;overflow:hidden;line-height:0}#wxrow .wxdeg{font-weight:bold;direction:ltr}";document.head.appendChild(st2);
+ function wxDeco(){try{var b=document.querySelector('#wxrow button[data-a="wx"]');if(!b||!window.bshWxMini)return;var m=window.bshWxMini();if(!m)return;
+   var old=b.querySelector(".wxmini");if(old)old.remove();var od=b.querySelector(".wxdeg");if(od)od.remove();
+   var d=document.createElement("span");d.className="wxmini";d.innerHTML=m.svg;b.insertBefore(d,b.firstChild);
+   var g=document.createElement("span");g.className="wxdeg";g.textContent=m.t+"°";b.appendChild(g)}catch(e){}}
+ window.bshWxDeco=wxDeco;
+ try{var _wr=wxRow;wxRow=function(){_wr.apply(this,arguments);wxDeco()}}catch(e){}
+ setTimeout(wxDeco,300);setTimeout(wxDeco,2500);
+
+ /* ---------- 4. קוד דיגיטלי לכל כפתור: הכתובת של בשבילך ואחריה #go-שם הכפתור ---------- */
+ function goKey(){try{var h=String(location.hash||"").replace("#","");if(h.indexOf("go-")!==0)return;var k=h.slice(3).replace(/[^A-Za-z0-9_]/g,"");
+   if(k==="weather"){window.bshMute=true;try{A.wx()}finally{window.bshMute=false}return}
+   if(k==="games"){A.gamesOpen();return}
+   var el=document.querySelector('#grid [data-k="'+k+'"]');
+   if(!el){var it=ITEMS.filter(function(x){return x[0]===k})[0];if(it&&it[2]!=="href"&&A[it[2]]){A[it[2]](it[3]);return}toast("הכפתור הזה לא נמצא כרגע בדף הבית");return}
+   window.bshMute=true;try{el.click()}finally{window.bshMute=false}}catch(e){}}
+ setTimeout(goKey,1100);window.addEventListener("hashchange",goKey);
+
+ renderHome();
+ VER='1.1.27ב';
+ NEWS.unshift(['🎲','כל משחק בכפתור משלו','במקום הקובייה יש עכשיו בדף הבית שלושה כפתורים: משחק זוגות, זכור את הסדר, ואיקס עיגול. ומזג האוויר מדבר לבד כשפותחים אותו.']);
+ NEWS.unshift(['📘','הסבר על האפליקציה','כפתור חדש בדף הבית: הסבר קצר על כל קבוצה של כפתורים, ומה האפליקציה נותנת. אפשר לשמוע הכול בקול.']);
+ NEWS.unshift(['🆘','חירום – חמישה מספרים','כפתור חדש בבריאות ועזרה: חמישה מספרים, מאחד עד חמש. לוחצים על מספר ריק, בוחרים מאנשי הקשר את מי לשים שם, ואחר כך לחיצה אחת מתקשרת. מספר ארבע מתחיל כאמבולנס 101, ואפשר להחליף.']);
  if(typeof newsDot==='function')newsDot();
  var fv=document.querySelector('.foot span');if(fv&&fv.firstChild&&fv.firstChild.nodeType===3)fv.firstChild.nodeValue=fv.firstChild.nodeValue.replace(/גרסה\s+\S+/,'גרסה '+VER);
 }catch(e){try{console.error(e)}catch(_){}}})();
