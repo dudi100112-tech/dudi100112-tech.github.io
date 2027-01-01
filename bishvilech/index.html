@@ -6615,7 +6615,7 @@ html.dudi-ltr body :not(script):not(style){unicode-bidi:plaintext}
   try{var ls=vLines(tx).map(function(s){return {text:s.slice(0,2000),language:"he"}});
    if(!ls.length){if(done)done();return}
    try{speechSynthesis.cancel()}catch(e){}
-   p=TTS.speak(ls,{language:"he",rate:0.95})}catch(e){if(fail)fail();return}
+   try{window.bshLines=ls.map(function(q){return q.text})}catch(e){}p=TTS.speak(ls,{language:"he",rate:0.95})}catch(e){if(fail)fail();return}
   Promise.resolve(p).then(function(){if(my===vTok&&done)done()},function(e){if(my!==vTok)return;
    var c=String((e&&(e.code||e.reason))||"");
    if(c==="not_granted"){TTS=null;window.bshVoice=null}
@@ -6623,7 +6623,7 @@ html.dudi-ltr body :not(script):not(style){unicode-bidi:plaintext}
    if(fail)fail()})}
  function vStop(){vTok++;try{if(TTS&&TTS.stop)TTS.stop()}catch(e){}}
  window.bshStop=vStop;
- function hookV(n){if(window.claude&&claude.use){Promise.resolve().then(function(){return claude.use("tts")}).then(function(t){if(t){TTS=t;window.bshVoice=voice}}).catch(function(){})}else if(n>0)setTimeout(function(){hookV(n-1)},500)}
+ function hookV(n){if(window.claude&&claude.use){Promise.resolve().then(function(){return claude.use("tts")}).then(function(t){if(t){TTS=t;window.bshVoice=voice;try{if(t.onLine)t.onLine(function(o){try{if(window.bshLine)window.bshLine(o&&o.line)}catch(e){}})}catch(e){}}}).catch(function(){})}else if(n>0)setTimeout(function(){hookV(n-1)},500)}
  hookV(20);
  var phoneSay=say;
  say=function(x){var tx=Array.isArray(x)?x.join(". "):String(x==null?"":x);
@@ -6881,6 +6881,49 @@ html.dudi-ltr body :not(script):not(style){unicode-bidi:plaintext}
  NEWS.unshift(['🎲','כל משחק בכפתור משלו','במקום הקובייה יש עכשיו בדף הבית שלושה כפתורים: משחק זוגות, זכור את הסדר, ואיקס עיגול. ומזג האוויר מדבר לבד כשפותחים אותו.']);
  NEWS.unshift(['📘','הסבר על האפליקציה','כפתור חדש בדף הבית: הסבר קצר על כל קבוצה של כפתורים, ומה האפליקציה נותנת. אפשר לשמוע הכול בקול.']);
  NEWS.unshift(['🆘','חירום – חמישה מספרים','כפתור חדש בבריאות ועזרה: חמישה מספרים, מאחד עד חמש. לוחצים על מספר ריק, בוחרים מאנשי הקשר את מי לשים שם, ואחר כך לחיצה אחת מתקשרת. מספר ארבע מתחיל כאמבולנס 101, ואפשר להחליף.']);
+ if(typeof newsDot==='function')newsDot();
+ var fv=document.querySelector('.foot span');if(fv&&fv.firstChild&&fv.firstChild.nodeType===3)fv.firstChild.nodeValue=fv.firstChild.nodeValue.replace(/גרסה\s+\S+/,'גרסה '+VER);
+}catch(e){try{console.error(e)}catch(_){}}})();
+</script>
+
+<script>
+/* ===== 1.1.27ג: אצבע על מה שמוקרא – השורה שהרמקול קורא עכשיו מסומנת בצהוב עם אצבע, והמסך זז אליה ===== */
+(function(){try{
+ var st=document.createElement("style");st.textContent=
+  ".bshNow{position:relative!important;outline:6px solid #f5c400!important;outline-offset:2px;background-color:#fff6b0!important;border-radius:12px;scroll-margin:90px}"+
+  ".bshNow::after{content:'👈';position:absolute;top:-18px;right:-8px;font-size:34px;line-height:1;z-index:3;pointer-events:none}";
+ document.head.appendChild(st);
+ var cur=null,tm=null;
+ function clear(){clearTimeout(tm);if(cur){try{cur.classList.remove("bshNow")}catch(e){}cur=null}}
+ function box(){var d=$("dayv");if(d&&d.className==="on")return d;var m=$("modal");if(m&&m.className==="on")return $("mbody");return null}
+ function words(x){return String(x||"").split(/[^\u0590-\u05ffA-Za-z0-9]+/).filter(function(w){return w.length>=3})}
+ function mark(sentence){try{var b=box();if(!b)return;var ws=words(sentence);if(!ws.length)return;
+   var best=null,bs=0;
+   [].forEach.call(b.querySelectorAll(".dcard,.ddisc,.exg,.wxk p,.sec2,.pcard,p,li"),function(el){
+    if(el.closest("#spkHelp")||!el.offsetParent)return;var tx=el.textContent||"";if(tx.length<4)return;
+    var s=0;for(var i=0;i<ws.length;i++)if(tx.indexOf(ws[i])>=0)s++;
+    if(s>bs){bs=s;best=el}});
+   if(!best||(bs<2&&bs<ws.length*0.6))return;
+   if(best!==cur){clear();cur=best;cur.classList.add("bshNow");try{cur.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){try{cur.scrollIntoView()}catch(x){}}}
+   clearTimeout(tm);tm=setTimeout(clear,6000+String(sentence).length*220)}catch(e){}}
+ window.bshMark=mark;window.bshUnmark=clear;
+ /* הקול של Claude מודיע איזו שורה הוא קורא */
+ window.bshLine=function(i){var l=window.bshLines;if(l&&l[i]!=null)mark(l[i])};
+ var _stop=window.bshStop;window.bshStop=function(){clear();if(_stop)_stop.apply(this,arguments)};
+ /* הקול של הטלפון: כל משפט נאמר בנפרד, וכשהוא מתחיל – מסמנים אותו */
+ var SP=window.speechSynthesis,keep=[];
+ if(SP&&SP.speak&&typeof SpeechSynthesisUtterance!=="undefined"){var prev=SP.speak.bind(SP);
+  try{SP.speak=function(u){try{var tx=String(u.text||""),ps=tx.replace(/([.!?])\s+/g,"$1\n").split("\n").map(function(p){return p.trim()}).filter(function(p){return p});
+    if(ps.length<=1){var os=u.onstart,oe=u.onend;u.onstart=function(e){mark(tx);if(os)os.call(this,e)};u.onend=function(e){clearTimeout(tm);tm=setTimeout(clear,1500);if(oe)oe.call(this,e)};prev(u);return}
+    keep=[];
+    ps.forEach(function(p,i){var w=new SpeechSynthesisUtterance(p);w.lang=u.lang;if(u.voice)w.voice=u.voice;w.rate=u.rate||1;w.pitch=u.pitch||1;w.volume=(u.volume==null?1:u.volume);
+     w.onstart=function(e){mark(p);if(i===0&&u.onstart)u.onstart.call(u,e)};
+     w.onerror=function(e){if((i===0||i===ps.length-1)&&u.onerror)u.onerror.call(u,e)};
+     if(i===ps.length-1)w.onend=function(e){clearTimeout(tm);tm=setTimeout(clear,1500);if(u.onend)u.onend.call(u,e)};
+     keep.push(w);prev(w)})}catch(e){try{prev(u)}catch(x){}}}}catch(e){}
+  try{var pc=SP.cancel.bind(SP);SP.cancel=function(){clear();return pc()}}catch(e){}}
+ VER='1.1.27ג';
+ NEWS.unshift(['👈','אצבע על מה שמוקרא','כשהרמקול מקריא, השורה שהוא קורא עכשיו מסומנת בצהוב עם אצבע, והמסך זז אליה – כדי שיהיה קל לעקוב.']);
  if(typeof newsDot==='function')newsDot();
  var fv=document.querySelector('.foot span');if(fv&&fv.firstChild&&fv.firstChild.nodeType===3)fv.firstChild.nodeValue=fv.firstChild.nodeValue.replace(/גרסה\s+\S+/,'גרסה '+VER);
 }catch(e){try{console.error(e)}catch(_){}}})();
